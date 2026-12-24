@@ -1,6 +1,6 @@
 # RIDGE macOS Reproducibility Snapshot
 
-Collected on 2026-07-07.
+Recorded between 2026-07-07 and 2026-07-12 (Unity editor benchmark recorded on 2026-07-12; X-Plane Data Output stream recorded on 2026-07-08).
 
 ## Hardware
 
@@ -22,11 +22,9 @@ Collected on 2026-07-07.
 | Operating system | macOS 26.5.2 |
 | OS build | 25F84 |
 | Python | Python 3.12.9 |
-| Unity editor installed | Unity 2022.3.62f1, build 4af31df58517 |
-| Unity editor installed | Unity 6000.3.9f1, build 7a9955a4f2fa |
+| Unity editor | Unity 2022.3.62f1, build 4af31df58517 (OSXEditor, Metal) |
 | X-Plane | X-Plane 12.4.3-r2-15ff1e4d |
 | X-Plane build | 124311 Apple Silicon, Metal d50c1d1e582274be2ba7099464743271b8900da8 |
-| X-Plane install path | `/Users/pelinsukaleli/Library/Application Support/Steam/steamapps/common/X-Plane 12/` |
 
 ## Current Unity Export Static Counts
 
@@ -43,32 +41,34 @@ These counts were read from `Data_Pipeline/outputs/unity_ready/Terrain_Tiles`.
 | Road mask files | 784 |
 | Unity-ready package size | 1.8 GB |
 
-Use the Unity benchmark recorder for final paper values because it measures the actual generated scene after terrain, buildings, roads and trees are loaded.
+## Unity Benchmark Run (12 July 2026)
 
-## Unity Benchmark Run
+Source file: `benchmarks/unity/mac/RIDGE_Benchmark_20260712_134657.json`.
 
-Source file: `/Users/pelinsukaleli/Desktop/RIDGE_Benchmark_20260707_203921.json`.
+Vertical synchronization was disabled and the target frame rate was uncapped. Memory values are reported in MiB ($2^{20}$ bytes).
 
 | Metric | Value |
 |---|---:|
 | Unity version / platform | Unity 2022.3.62f1 / OSXEditor |
 | Warm-up + sample window | 10 s + 60 s |
-| Frame samples | 16,129 |
-| Average FPS | 268.82 |
-| 1% low FPS | 130.67 |
-| Minimum instantaneous FPS | 19.81 |
-| Maximum instantaneous FPS | 303.54 |
+| Frame samples | 16,610 |
+| Average FPS | 276.83 |
+| 1% low FPS | 192.45 |
+| Minimum instantaneous FPS | 59.27 |
+| Maximum instantaneous FPS | 306.98 |
 | Loaded terrain tiles | 729 |
-| Tile width | 142.14-142.22 m |
+| Tile width | 142.14–142.22 m |
 | Tile height | 178.09 m |
-| Heightmap resolution | 513 x 513 samples |
+| Heightmap resolution | 513 × 513 samples |
 | Building objects | 2,392 |
 | Terrain tree instances | 1,007,833 |
 | Road renderers | 675 |
 | Road mesh triangles | 557,088 |
-| Peak allocated memory | 3,536.11 MB |
-| Peak reserved memory | 6,039.16 MB |
-| Peak graphics-driver memory | 2,747.23 MB |
+| Total mesh renderers | 3,067 |
+| MeshFilter triangles | 585,792 |
+| Peak allocated memory | 3,539.85 MiB |
+| Peak reserved memory | 5,028.53 MiB |
+| Peak graphics-driver memory | 2,905.39 MiB |
 | Scene loading time | Not recorded |
 
 ## Pipeline Output Artifact Summary
@@ -86,19 +86,22 @@ Source file: `/Users/pelinsukaleli/Desktop/RIDGE_Benchmark_20260707_203921.json`
 | X-Plane road vectors exported from OSM | 693 |
 | X-Plane loaded RIDGE scenery packages | 4 |
 
-## X-Plane FPS Benchmark
+## X-Plane FPS Benchmark (8 July 2026)
 
 Source files:
 
-- `/Users/pelinsukaleli/RIDGE_Final_Project/benchmarks/xplane/xplane_fps_data_mac_20260708.txt`
-- `/Users/pelinsukaleli/RIDGE_Final_Project/benchmarks/xplane/xplane_fps_summary_mac_20260708.csv`
+- `benchmarks/xplane/mac/xplane_fps_data_mac_20260708.txt`
+- `benchmarks/xplane/mac/xplane_fps_summary_mac_20260708.csv`
+
+All positive finite FPS records were retained (`0` excluded). First-percentile logged FPS is the sorted sample at zero-based index `floor(0.01n)`.
 
 | Metric | Value |
 |---|---:|
 | X-Plane FPS column | `f-act,_/sec` |
-| Frame samples | 2,046 |
+| Initial records excluded | 0 |
+| Logged samples | 2,046 |
 | Average FPS | 61.30 |
-| 1% low FPS | 47.31 |
+| First-percentile logged FPS | 47.31 |
 | Minimum instantaneous FPS | 0.39 |
 | Maximum instantaneous FPS | 70.04 |
 | Loaded RIDGE terrain triangles | 2,432,375 |
@@ -107,7 +110,7 @@ Source files:
 
 ## X-Plane Terrain and Overlay Load Validation
 
-Source log: `/Users/pelinsukaleli/.codex/attachments/c5bb27ab-9edc-4e30-a616-2e7ceed3d7bd/pasted-text.txt`.
+Recorded from the local X-Plane `Log.txt` session log.
 
 | Item | Value |
 |---|---|

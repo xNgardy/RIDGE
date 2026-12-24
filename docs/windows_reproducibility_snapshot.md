@@ -1,16 +1,16 @@
 # RIDGE Windows Reproducibility Snapshot
 
-Collected on 2026-07-11.
+Recorded on 2026-07-11 (X-Plane) and 2026-07-12 (Unity).
 
 ## Hardware
 
-Source log: `C:\Program Files (x86)\Steam\steamapps\common\X-Plane 12\Log.txt`.
+Recorded from the local Windows X-Plane `Log.txt` session log.
 
 | Item | Value |
 |---|---|
 | Computer | Windows desktop |
 | CPU | AMD Ryzen 5 5600X 6-Core Processor |
-| CPU speed | 3.6-4.0 GHz |
+| CPU speed | 3.6–4.0 GHz |
 | CPU threads reported by X-Plane | 12 |
 | RAM | 16 GB class; 17,102,516,224 bytes reported by X-Plane |
 | GPU | NVIDIA GeForce RTX 3070 |
@@ -21,22 +21,22 @@ Source log: `C:\Program Files (x86)\Steam\steamapps\common\X-Plane 12\Log.txt`.
 
 | Item | Value |
 |---|---|
-| Operating system | Windows 10.0 |
-| OS build | 19045/2 |
+| Operating system | Windows 10, build 19045 |
+| Python | Python 3.12.9 |
+| Unity editor | Unity 2022.3.62f1 (WindowsEditor, Direct3D11) |
 | X-Plane | X-Plane 12.4.3-r2-15ff1e4d |
 | X-Plane build | 124311 Intel 64-bit, Vulkan d50c1d1e582274be2ba7099464743271b8900da8 |
 | Vulkan device | NVIDIA GeForce RTX 3070 |
 | Vulkan version | 1.4.341 |
 | Vulkan driver | 610.47.0 |
 | Graphics backend | Vulkan |
-| Resolution | 2560 x 1440 swapchain and monitor |
-| X-Plane install path | `C:\Program Files (x86)\Steam\steamapps\common\X-Plane 12\` |
+| Display / swapchain resolution | 2560 × 1440 |
 
-## Unity Benchmark Run
+## Unity Benchmark Run (12 July 2026)
 
-Source file: `/Users/pelinsukaleli/RIDGE_Final_Project/benchmarks/unity/windows/RIDGE_Benchmark_20260712_134920.json`.
+Source file: `benchmarks/unity/windows/RIDGE_Benchmark_20260712_134920.json`.
 
-Unity Game view was set to 1920 x 1080. Vertical synchronization was disabled and the target frame rate was uncapped.
+Unity Game view was set to 1920 × 1080 with a fixed camera/viewpoint. Vertical synchronization was disabled and the target frame rate was uncapped. Memory values are reported in MiB ($2^{20}$ bytes).
 
 | Metric | Value |
 |---|---:|
@@ -48,18 +48,18 @@ Unity Game view was set to 1920 x 1080. Vertical synchronization was disabled an
 | Minimum instantaneous FPS | 28.13 |
 | Maximum instantaneous FPS | 142.04 |
 | Loaded terrain tiles | 729 |
-| Tile width | 142.14-142.22 m |
+| Tile width | 142.14–142.22 m |
 | Tile height | 178.09 m |
-| Heightmap resolution | 513 x 513 samples |
+| Heightmap resolution | 513 × 513 samples |
 | Building objects | 2,392 |
 | Terrain tree instances | 1,253,626 |
 | Road renderers | 628 |
 | Road mesh triangles | 557,168 |
 | Total mesh renderers | 3,020 |
-| Total mesh triangles | 585,872 |
-| Peak allocated memory | 3,851.42 MB |
-| Peak reserved memory | 8,991.68 MB |
-| Peak graphics-driver memory | 2,872.00 MB |
+| MeshFilter triangles | 585,872 |
+| Peak allocated memory | 3,851.42 MiB |
+| Peak reserved memory | 8,991.68 MiB |
+| Peak graphics-driver memory | 2,872.00 MiB |
 | Scene loading time | Not recorded |
 
 ## X-Plane Terrain and Overlay Load Validation
@@ -84,29 +84,29 @@ The expected RIDGE custom scenery packages were the first four packages discover
 | Terrain DSF | `Custom Scenery/zRIDGE4XP_+37+036/Earth nav data/+30+030/+37+036.dsf` |
 | Terrain DSF load-time counter | 4,302,439 |
 | Terrain triangles reported by X-Plane | 2,432,375 |
-| Terrain skipped triangles area | 11 skipped for -20,470.1 m^2 |
+| Terrain skipped triangles area | 11 skipped for -20,470.1 m² |
 | Validation status | Road, tree, building and terrain packages were discovered by X-Plane and their `+37+036.dsf` files loaded during the Windows flight scenario |
 
-## X-Plane FPS Benchmark
+## X-Plane FPS Benchmark (11 July 2026)
 
 Source files:
 
-- `/Users/pelinsukaleli/RIDGE_Final_Project/benchmarks/xplane/windows/xplane_fps_data_windows_20260711.txt`
-- `/Users/pelinsukaleli/RIDGE_Final_Project/benchmarks/xplane/windows/xplane_fps_summary_windows_20260711.csv`
-- `/Users/pelinsukaleli/RIDGE_Final_Project/benchmarks/xplane/windows/xplane_fps_summary_windows_full_20260711.csv`
+- `benchmarks/xplane/windows/xplane_fps_data_windows_20260711.txt`
+- `benchmarks/xplane/windows/xplane_fps_summary_windows_20260711.csv`
+- `benchmarks/xplane/windows/xplane_fps_summary_windows_full_20260711.csv`
 
-The protocol summary excludes the first 30 s warm-up interval by accumulating X-Plane's `frame,_time` column before summarizing `f-act,_/sec`.
+The summary excludes the initial 511 warm-up records (~30.0 s of accumulated `frame,_time`) before summarizing `f-act,_/sec`. First-percentile logged FPS is the sorted sample at zero-based index `floor(0.01n)`.
 
 | Metric | Value |
 |---|---:|
 | X-Plane FPS column | `f-act,_/sec` |
-| Warm-up excluded | 30.0 s |
-| Skipped warm-up samples | 511 |
-| Frame samples | 1,440 |
+| Initial records excluded | 511 |
+| Logged samples | 1,440 |
 | Average FPS | 54.67 |
-| 1% low FPS | 48.34 |
+| First-percentile logged FPS | 48.67 |
 | Minimum instantaneous FPS | 47.67 |
 | Maximum instantaneous FPS | 65.98 |
 | Loaded RIDGE terrain triangles | 2,432,375 |
+| Building detections exported to X-Plane | 2,429 |
 
-The full raw Data Output file contained 1,951 samples with average FPS 56.10, 1% low FPS 5.45, minimum instantaneous FPS 0.22 and maximum instantaneous FPS 77.32. The very low full-run minimum and 1% low values came from the initial disk-output/startup hitch and are preserved in `xplane_fps_summary_windows_full_20260711.csv`; the post-warm-up protocol summary is used for paper interpretation.
+The full raw Data Output file contained 1,951 samples with average FPS 56.10, first-percentile logged FPS 19.68, minimum instantaneous FPS 0.22, and maximum instantaneous FPS 77.32. The very low full-run minimum and first-percentile values came from the initial disk-output/startup hitch and are preserved in `benchmarks/xplane/windows/xplane_fps_summary_windows_full_20260711.csv`; the post-warm-up summary (excluding the initial 511 records) is reported in the manuscript.

@@ -1,42 +1,37 @@
 # RIDGE Rendering Benchmark Protocol
 
-Use this protocol before finalizing Section 5.4.
+This document describes the benchmarking procedure used to record the Unity editor and X-Plane 12 performance measurements archived under `benchmarks/`.
 
 ## Unity benchmark
 
 1. Copy or keep `Unity_Scripts/RIDGEBenchmarkRecorder.cs` in the Unity project's `Assets/Scripts` folder.
-2. Open the final RIDGE Unity scene with the same Unity version that will be reported in the paper.
-3. Generate or load the final terrain tiles, buildings, roads and vegetation.
+2. Open the generated RIDGE Unity scene in the target Unity Editor version (`Unity 2022.3.62f1` for the archived runs).
+3. Load the generated terrain tiles, buildings, roads, and vegetation.
 4. Add `RIDGEBenchmarkRecorder` to an always-active scene object, such as the main camera or an empty object named `RIDGE_Benchmark`.
-5. In the Inspector, use `Warmup Seconds = 10` and `Sample Seconds = 60`.
-6. Maximize the Game view, set the target resolution, disable VSync, keep the target frame rate uncapped and keep the camera path/view fixed for all benchmark runs.
-7. Press Play and do not interact with the scene until the benchmark finishes.
-8. Collect the JSON file from the Desktop or from Unity's `Application.persistentDataPath`.
-9. Run at least three identical trials. Report the mean average FPS, mean 1% low FPS, peak memory, loading time, tile size and object counts.
+5. In the Inspector, set `Warmup Seconds = 10` and `Sample Seconds = 60`.
+6. Disable VSync, leave the target frame rate uncapped, and keep the camera/viewpoint fixed during sampling (1920 × 1080 Game view on Windows).
+7. Press Play and do not interact with the scene until the benchmark completes.
+8. Collect the JSON summary written by `RIDGEBenchmarkRecorder` (archived under `benchmarks/unity/`).
+9. The archived study records consist of **one editor-mode run per platform configuration** (macOS and Windows). Average FPS divides frame count by accumulated frame duration; 1% low FPS is the reciprocal of the average of the slowest `ceil(0.01n)` frame times.
 
-## What the recorder outputs
+## What the Unity recorder outputs
 
-The JSON includes:
+The JSON summary includes:
 
-- Unity version, platform, CPU, RAM, GPU and operating system.
-- Average FPS over the measurement window.
-- 1% low FPS, calculated from the slowest 1% frame times.
-- Terrain tile count and terrain tile dimensions in metres.
-- Heightmap resolution range.
-- Building count, terrain tree instance count, road renderer count and road triangle count.
-- Mesh renderer count and total mesh triangle count.
-- Peak allocated memory, reserved memory and graphics-driver memory reported by Unity.
+- Unity version, platform, CPU, RAM, GPU, and operating system.
+- Average FPS and 1% low FPS over the 60 s measurement window (after the 10 s warm-up).
+- Terrain tile count, tile ground dimensions in meters, and heightmap resolution.
+- Building object count, terrain tree instance count, road renderer count, and road mesh triangle count.
+- Total MeshRenderer count and MeshFilter triangle count.
+- Peak allocated, reserved, and graphics-driver memory reported in MiB ($2^{20}$ bytes).
 
 ## X-Plane benchmark
 
-X-Plane's own `Log.txt` already records simulator version, hardware, loaded scenery and DSF load-time lines. For the paper, use the simulator's built-in frame-rate output or Data Output screen during a fixed camera/flight scenario, then record:
+X-Plane's `Log.txt` records simulator version, hardware, loaded scenery packages, and DSF terrain triangle counts. Session frame rates are recorded via X-Plane's built-in **Data Output → Frame rate → Disk File** (`f-act,_/sec`) and summarized with `tools/parse_xplane_fps_data.py`:
 
-- X-Plane version and build.
-- Scenario location and camera/aircraft state.
-- Average FPS across a fixed post-warm-up interval.
-- 1% low FPS from the same post-warm-up interval.
-- Loaded RIDGE scenery package name.
-- Relevant `Log.txt` DSF load-time lines for the RIDGE package.
-- Memory use from Activity Monitor during the same 60 s interval.
+- Average FPS is the mean of retained positive finite `f-act,_/sec` records.
+- First-percentile logged FPS is the sorted sample at zero-based index `floor(0.01n)`.
+- For the archived macOS stream (`benchmarks/xplane/mac/xplane_fps_data_mac_20260708.txt`), all 2,046 positive finite records were retained (`0` excluded).
+- For the archived Windows stream (`benchmarks/xplane/windows/xplane_fps_data_windows_20260711.txt`), the initial 511 startup/warm-up records (~30.0 s) were excluded, leaving 1,440 retained records (`--skip-initial-records 511`).
 
-Keep the Unity and X-Plane benchmark conditions separate in Section 5.4 unless both engines use exactly the same loaded area and object density.
+Unity editor and X-Plane 12 benchmark results are reported separately because their rendering backends, loaded scene extents, and object inventories differ.

@@ -1,0 +1,35 @@
+MIT License
+
+Copyright (c) 2026 Pelinsu Kaleli, Bulut Demir, Alper Keskin, and Zeynep Sude İmdat
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Scope and Third-Party Component Notice
+-------------------------------------------------------------------------------
+The MIT License above applies to original RIDGE source code authored by the
+RIDGE team (including Data_Pipeline/, Unity_Scripts/, tools/, and benchmark
+records/documentation).
+
+The X-Plane/RIDGE4XP/ directory is a modified fork of Ortho4XP (Version 1.30,
+Copyright Oscar Pilote 2014-2018) and is licensed under the GNU General Public
+License v3.0 (GPL-3.0). See X-Plane/RIDGE4XP/Licence/gpl.txt and
+X-Plane/RIDGE4XP/Licence/copyright.txt for full license text, upstream
+attribution, and bundled third-party tool notices (Triangle, DSFTool, 7-Zip,
+and NVIDIA Texture Tools).

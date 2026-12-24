@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use RIDGE in your research, please cite this software archive."
+title: "RIDGE: Automated Spatial-Data Integration Framework for 3D Terrain Generation (Unity & X-Plane)"
+type: software
+version: "1.0.0"
+date-released: "2026-12-24"
+repository-code: "https://github.com/xNgardy/RIDGE"
+license: MIT
+keywords:
+  - geovisualization
+  - remote sensing
+  - spatial data integration
+  - digital elevation model
+  - 3D terrain modeling
+  - Unity
+  - X-Plane
+authors:
+  - family-names: "Kaleli"
+    given-names: "Pelinsu"
+    orcid: "https://orcid.org/0009-0008-4366-2115"
+    affiliation: "Department of Computer Engineering, Baskent University, Ankara, Türkiye"
+  - family-names: "Demir"
+    given-names: "Bulut"
+    orcid: "https://orcid.org/0009-0000-7974-3373"
+    affiliation: "Department of Computer Engineering, Baskent University, Ankara, Türkiye"
+  - family-names: "Keskin"
+    given-names: "Alper"
+    orcid: "https://orcid.org/0009-0000-8680-1615"
+    affiliation: "Department of Computer Engineering, Baskent University, Ankara, Türkiye"
+  - family-names: "İmdat"
+    given-names: "Zeynep Sude"
+    orcid: "https://orcid.org/0009-0007-5483-6419"
+    affiliation: "Department of Computer Engineering, Baskent University, Ankara, Türkiye"
+  - family-names: "Sümer"
+    given-names: "Emre"
+    orcid: "https://orcid.org/0000-0001-8502-9184"
+    affiliation: "Department of Computer Engineering, Baskent University, Ankara, Türkiye"

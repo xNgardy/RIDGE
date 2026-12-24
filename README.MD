@@ -1,12 +1,25 @@
 # RIDGE
 
-RIDGE converts geospatial imagery and elevation data into terrain, buildings,
-roads, and vegetation for Unity and X-Plane 12. It contains a Python data
-pipeline, Unity placement scripts, and RIDGE4XP, a modified fork of
+RIDGE (Rendering Imagery-Driven Geographic Environments) converts geospatial
+imagery and elevation data into terrain, buildings, roads, and vegetation for
+Unity and X-Plane 12. It contains a Python data pipeline and evaluation suite,
+Unity C# placement and benchmarking scripts, and RIDGE4XP, a modified fork of
 [Ortho4XP](https://github.com/oscarpilote/Ortho4XP) by Oscar Pilote.
 
-Source imagery, trained model weights, complete Unity scenes, and generated
-scenery packages must be supplied or generated separately.
+## Scope of shared materials
+
+- **Included in this repository:** Python preprocessing, feature-extraction,
+  and evaluation scripts; Unity C# placement and benchmarking scripts;
+  RIDGE4XP source code and upstream notices; recorded macOS and Windows Unity
+  benchmark JSONs (`benchmarks/unity/`); X-Plane 12 raw FPS Data Output logs
+  and CSV summaries (`benchmarks/xplane/`); and reproducibility documentation
+  (`docs/`).
+- **Excluded (must be supplied or generated separately):** proprietary
+  satellite RGB imagery (IMPROSAT, not licensed for public redistribution),
+  manually digitized reference building/forest polygons and saved prediction
+  layers used in the segmentation accuracy evaluation, trained model weights,
+  complete Unity scenes/prefabs/materials, and compiled X-Plane scenery
+  packages.
 
 ## Repository layout
 
@@ -125,8 +138,11 @@ python Data_Pipeline/src/Automated_Mask_Pipeline/pipeline_runner.py \
 
 Road generation queries OpenStreetMap, requiring network access unless responses
 are cached. Raw mode rebuilds its generated RGB and Unity intermediate folders;
-keep source inputs outside those folders. Add `--low-is-tree` only when lower
-values in your NDVI encoding represent the tree regions you want to select.
+keep source inputs outside those folders. In the accompanying study, vegetation
+masking used an **RGB visualization of Sentinel-2 NDVI** with the red-channel
+threshold rule `R <= t` (`t = 0.50` yielded the highest overlap among tested
+thresholds); pass `--low-is-tree` when lower channel values represent
+vegetation regions (as in that RGB visualization encoding).
 
 The default final package is `Data_Pipeline/outputs/unity_ready/Terrain_Tiles`.
 Copy it into `Assets/Resources/Terrain_Tiles` in your Unity project. Copy
@@ -212,18 +228,51 @@ explains mask inputs, DSF compilation, installation, and forest/object exclusion
 - Forest evaluation: `Data_Pipeline/src/Evaluation/Forests/evaluate_forests.py`.
   It currently imports the building helper by module name; include
   `Data_Pipeline/src/Evaluation/Buildings` in `PYTHONPATH` when running it.
-- Unity recording: `Unity_Scripts/RIDGEBenchmarkRecorder.cs`.
-- X-Plane FPS parsing: `python tools/parse_xplane_fps_data.py /path/to/Data.txt --out /path/to/summary.csv`.
+- Unity recording: `Unity_Scripts/RIDGEBenchmarkRecorder.cs` (recorded summaries
+  in `benchmarks/unity/mac/` and `benchmarks/unity/windows/`).
+- X-Plane FPS parsing (`tools/parse_xplane_fps_data.py`), reproducing the
+  archived benchmark summaries:
+
+```bash
+# macOS (0 records excluded; 2,046 retained -> 61.30 avg FPS, 47.31 first-percentile FPS)
+python tools/parse_xplane_fps_data.py \
+  benchmarks/xplane/mac/xplane_fps_data_mac_20260708.txt \
+  --out benchmarks/xplane/mac/xplane_fps_summary_mac_20260708.csv
+
+# Windows (initial 511 warm-up records excluded; 1,440 retained -> 54.67 avg FPS, 48.67 first-percentile FPS)
+python tools/parse_xplane_fps_data.py \
+  benchmarks/xplane/windows/xplane_fps_data_windows_20260711.txt \
+  --skip-initial-records 511 \
+  --out benchmarks/xplane/windows/xplane_fps_summary_windows_20260711.csv
+```
+
 - [Rendering benchmark protocol](docs/rendering_benchmark_protocol.md)
 - [macOS reproducibility snapshot](docs/mac_reproducibility_snapshot.md)
 - [Windows reproducibility snapshot](docs/windows_reproducibility_snapshot.md)
 
-Platform snapshots and committed measurements document historical runs, not
-minimum system requirements or performance guarantees.
+Platform snapshots and committed measurements document historical single-run
+benchmarks on the tested configurations, not minimum system requirements or
+performance guarantees.
 
-## Third-party notices
+## License and third-party notices
 
-RIDGE4XP and bundled tool notices are in
-[Licence/copyright.txt](X-Plane/RIDGE4XP/Licence/copyright.txt), with the GPL text
-in [Licence/gpl.txt](X-Plane/RIDGE4XP/Licence/gpl.txt). Preserve notices in bundled
-tools and source files. Models and source datasets have their own usage terms.
+Original RIDGE source code (Python data pipeline, evaluation scripts, Unity C#
+scripts, and utility tools) is licensed under the MIT License; see
+[LICENSE](LICENSE).
+
+`X-Plane/RIDGE4XP/` is a modified fork of Ortho4XP and remains licensed under
+the **GNU General Public License v3.0 (GPL-3.0)**. Upstream attribution and
+bundled tool notices are preserved in
+[Licence/copyright.txt](X-Plane/RIDGE4XP/Licence/copyright.txt) and
+[Licence/gpl.txt](X-Plane/RIDGE4XP/Licence/gpl.txt). Pretrained models and
+source geospatial datasets remain subject to their respective usage terms.
+
+## Citation
+
+If you use RIDGE in academic work, please cite the software metadata in
+[CITATION.cff](CITATION.cff) (or GitHub's **Cite this repository** button) and
+the accompanying manuscript:
+
+> Kaleli, P., Demir, B., Keskin, A., İmdat, Z. S., & Sümer, E. (2026). *An
+> automated spatial-data integration framework for satellite imagery, elevation
+> data, and simulator-ready 3D terrain*.

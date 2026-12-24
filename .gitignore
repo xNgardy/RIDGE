@@ -56,7 +56,7 @@ Data_Pipeline/src/Tree_Detection_Module/forests/
 
 # Local caches and model runtime files
 cache/
-Data_Pipeline/src/Building_Detection_Module/models/_file_locks/
+Data_Pipeline/src/Building_Detection_Module/models/
 
 # =========================
 # Unity (Unity_Engine) — standard Unity .gitignore
@@ -127,4 +127,4 @@ cache/
 Data_Pipeline/src/Tree_Detection_Module/xplane/RIDGE_Trees_Strict
 Data_Pipeline/src/Tree_Detection_Module/xplane/xptools_mac_24-5
 Data_Pipeline/src/Tree_Detection_Module/xplane/*.dsf
-Data_Pipeline/src/Tree_Detection_Module/xplane/ridge_forests_test*.txt
+Data_Pipeline/src/Tree_Detection_Module/xplane/ridge_forests_*.txt
